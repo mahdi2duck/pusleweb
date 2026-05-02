@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design Tokens */
+:root {
+  /* Type Scale */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Lora', serif;
+  
+  /* Spacing Scale */
+  --spacing-0: 0rem;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+
+  /* Brand Colors */
+  --brand-primary: #2563eb; /* blue-600 */
+  --brand-primary-dark: #1d4ed8; /* blue-700 */
+  --brand-primary-light: #3b82f6; /* blue-500 */
+
+  /* Accent Color */
+  --accent-color: #10b981; /* emerald-500 */
+
+  /* Neutral Palette */
+  --neutral-50: #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+
+  /* Dark Mode Overrides */
+  --dark-neutral-50: #111827;
+  --dark-neutral-100: #1f2937;
+  --dark-neutral-200: #374151;
+  --dark-neutral-300: #4b5563;
+  --dark-neutral-400: #6b7280;
+  --dark-neutral-500: #9ca3af;
+  --dark-neutral-600: #d1d5db;
+  --dark-neutral-700: #e5e7eb;
+  --dark-neutral-800: #f3f4f6;
+  --dark-neutral-900: #f9fafb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --neutral-50: var(--dark-neutral-50);
+    --neutral-100: var(--dark-neutral-100);
+    --neutral-200: var(--dark-neutral-200);
+    --neutral-300: var(--dark-neutral-300);
+    --neutral-400: var(--dark-neutral-400);
+    --neutral-500: var(--dark-neutral-500);
+    --neutral-600: var(--dark-neutral-600);
+    --neutral-700: var(--dark-neutral-700);
+    --neutral-800: var(--dark-neutral-800);
+    --neutral-900: var(--dark-neutral-900);
+  }
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--neutral-50);
+  color: var(--neutral-900);
+}
+
+/* Dark mode body */
+.dark body {
+  background-color: var(--neutral-900);
+  color: var(--neutral-50);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  line-height: 1.3;
+}
+
+/* Article body */
+.prose {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.75;
+  max-width: 680px;
+}
+
+/* Category color mapping */
+.category-web-apis { --category-hue: 220; } /* blue */
+.category-js { --category-hue: 30; } /* orange */
+.category-css { --category-hue: 160; } /* green */
+.category-tooling { --category-hue: 260; } /* purple */
+.category-browsers { --category-hue: 190; } /* cyan */
+.category-ai-ml { --category-hue: 280; } /* violet */
+
+/* Utility classes for category colors */
+.category-bg {
+  background-color: hsl(var(--category-hue), 70%, 90%);
+}
+.category-border {
+  border-color: hsl(var(--category-hue), 70%, 50%);
+}
+.category-text {
+  color: hsl(var(--category-hue), 70%, 40%);
+}
+
+/* Next.js Image placeholder styling */
+.next-image-loaded {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--neutral-200);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-400);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-500);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-400) var(--neutral-200);
+}
